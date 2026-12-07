@@ -14,6 +14,23 @@ jobs:
   update_release_draft:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Versions are <bundled hadolint>.<wrapper patch> (see CONTRIBUTING.md),
+      # which semver resolution can't produce: compute the next one here.
+      - name: Compute next version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hadolint=$(grep -m1 -oE 'download/v[0-9]+\.[0-9]+\.[0-9]+/' setup.cfg | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          last=$(gh release list --exclude-drafts --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^v${hadolint//./\\.}\.[0-9]+$" | sed 's/.*\.//' | sort -n | tail -1)
+          echo "version=$hadolint.$(( ${last:--1} + 1 ))" | tee -a "$GITHUB_OUTPUT"
+
       - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           config-name: github:shenxianpeng/.github:/.github/release-drafter.yml
+          version: ${{ steps.version.outputs.version }}
