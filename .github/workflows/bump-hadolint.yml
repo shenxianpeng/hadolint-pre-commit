@@ -34,6 +34,8 @@ jobs:
             echo "setup.cfg already bundles hadolint $tag"
           else
             python3 scripts/bump_hadolint.py "$tag"
+            # The release that ships this bump is $tag.0; point the examples at it.
+            sed -i -E "s/(rev: )v[0-9]+(\.[0-9]+){3}/\1$tag.0/" README.md
             git diff
           fi
 
@@ -50,7 +52,7 @@ jobs:
 
             `setup.cfg` now points all 5 binaries at ${{ steps.bump.outputs.tag }}; each sha256 was computed from the downloaded binary by `scripts/bump_hadolint.py`. CI installs the wheel and runs `hadolint --version` on Linux, macOS (arm64 and Intel) and Windows.
 
-            After merging: publish release `${{ steps.bump.outputs.tag }}.0`, then point the README `rev:` examples at it.
+            The README `rev:` examples now point at `${{ steps.bump.outputs.tag }}.0`: after merging, publish the release draft, which Release Drafter names `${{ steps.bump.outputs.tag }}.0`.
 
             _Opened by the [Bump hadolint workflow](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})._
 
