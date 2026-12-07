@@ -33,4 +33,6 @@ jobs:
       - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           config-name: github:shenxianpeng/.github:/.github/release-drafter.yml
-          version: ${{ steps.version.outputs.version }}
+          # Not `version:`: Release Drafter coerces it to semver and drops the 4th part.
+          tag: v${{ steps.version.outputs.version }}
+          name: v${{ steps.version.outputs.version }}
