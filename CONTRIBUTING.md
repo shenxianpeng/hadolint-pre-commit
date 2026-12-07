@@ -21,8 +21,10 @@ Tag `vX.Y.Z.W` → PyPI version `X.Y.Z.W`.
 
 ## Updating the bundled hadolint version
 
-When a new [hadolint release](https://github.com/hadolint/hadolint/releases)
-is out:
+The [Bump hadolint workflow](.github/workflows/bump-hadolint.yml) checks for a
+new [hadolint release](https://github.com/hadolint/hadolint/releases) every day
+and opens a PR that does steps 1–3 below (run it from the Actions tab to check
+right away). To do it by hand:
 
 1. Download the five binaries: `hadolint-linux-x86_64`, `hadolint-linux-arm64`,
    `hadolint-macos-x86_64`, `hadolint-macos-arm64`, `hadolint-windows-x86_64.exe`
