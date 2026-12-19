@@ -27,7 +27,7 @@ Add the following to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/shenxianpeng/hadolint-pre-commit
-    rev: v2.16.1.0
+    rev: v2.17.0.0
     hooks:
       - id: hadolint
 ```
@@ -41,7 +41,7 @@ You can pass any [hadolint CLI argument](https://github.com/hadolint/hadolint#cl
 ```yaml
 repos:
   - repo: https://github.com/shenxianpeng/hadolint-pre-commit
-    rev: v2.16.1.0
+    rev: v2.17.0.0
     hooks:
       - id: hadolint
         args: [--ignore, DL3008, --ignore, DL3009]
