@@ -1,0 +1,13 @@
+_extends: github:shenxianpeng/.github:/.github/release-drafter.yml
+
+# Release Drafter v8 rejects the shared config's v7 variables ($TITLE, $AUTHOR,
+# $NUMBER). Drop this key once the shared config uses the $CHANGE_* ones.
+change-template: '- $CHANGE_TITLE by @$CHANGE_AUTHOR in $CHANGE_REFERENCE'
+
+# The shared template links to v$RESOLVED_VERSION, which loses this repo's 4th
+# version part; the workflow adds the Full Changelog line as `footer:` instead.
+# `|+` keeps the blank line before the footer (action inputs are trimmed).
+template: |+
+  <!-- Optional: add a release summary here -->
+  $CHANGES
+
